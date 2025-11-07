@@ -1,0 +1,461 @@
+/* style.css */
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --success: #10b981;
+  --danger: #ef4444;
+  --gray: #6b7280;
+  --light: #f3f4f6;
+  --dark: #1f2937;
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(99, 102, 241, 0.15);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f10b99 0%, #ffffff 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--dark);
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.screen {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  -webkit-background-clip-: text;
+  /* -webkit-text-fill-color: transparent; */
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--gray);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  padding: 0.9rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-secondary {
+  background: var(--light);
+  color: var(--dark);
+  border: 2px solid var(--gray);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e5e7eb;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Quiz Header */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.progress-container {
+  flex: 1;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 1rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Question & Options */
+#question-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+#options-container {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.option-btn {
+  padding: 1rem;
+  background: var(--light);
+  border: 2px solid #e5e7eb;
+  border-radius: var(--radius);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.option-btn:hover {
+  border-color: var(--primary);
+  background: #eef2ff;
+}
+
+.option-btn.selected {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.option-btn.correct {
+  background: var(--success);
+  color: white;
+}
+
+.option-btn.wrong {
+  background: var(--danger);
+  color: white;
+}
+
+/* Result Screen */
+.result-summary {
+  margin: 2rem 0;
+}
+
+.result-summary p {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) 0%, #e5e7eb 0%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  position: relative;
+}
+
+.score-circle::before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+  .container {
+    margin: 1rem;
+  }
+  .screen {
+    padding: 2rem 1.5rem;
+  }
+  .option-btn {
+    font-size: 0.95rem;
+  }
+}
+
+/* New Styles */
+.category-select {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 250px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.category-select label {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+#category {
+  padding: 0.75rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: white;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+#category:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Timer */
+.timer {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #eef2ff;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  min-width: 70px;
+  text-align: center;
+}
+
+.timer.warning {
+  color: var(--danger);
+  background: #fee2e2;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* High Score */
+.high-score {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  color: var(--gray);
+}
+
+.high-score span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Success Text */
+.success-text {
+  color: var(--success);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-top: 1rem;
+  display: none;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #fbcfe8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.2);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
+}
+
+.icon-btn .sun,
+.icon-btn .moon {
+  position: absolute;
+  font-size: 1.3rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.icon-btn .sun {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+.icon-btn .moon {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.dark-mode .icon-btn .sun {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+.dark-mode .icon-btn .moon {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+/* Share Button */
+.btn-share {
+  margin: 1.5rem 0;
+  padding: 0.8rem 1.5rem;
+  background: white;
+  color: var(--primary);
+  border: 2px solid #fbcfe8;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.btn-share:hover {
+  background: #fdf2f8;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.btn-share svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Dark Mode Colors */
+.dark-mode {
+  --light: #1f1b24;
+  --light-alt: #2d1b3a;
+  --dark: #f8f9fa;
+  --gray: #9ca3af;
+  background: linear-gradient(135deg, #2d1b3a 0%, #1f1b24 100%) !important;
+}
+
+.dark-mode .container {
+  background: linear-gradient(145deg, #2d1b3a, #1f1b24);
+  border: 1px solid rgba(236, 72, 153, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .container::before {
+  background: linear-gradient(
+    145deg,
+    rgba(45, 27, 58, 0.6),
+    rgba(31, 27, 36, 0.3)
+  );
+}
+
+.dark-mode .option-btn {
+  background: #3a1f4e;
+  border-color: #6b3a8a;
+  color: #e9d5ff;
+}
+
+.dark-mode .option-btn:hover {
+  background: #4a1f6e;
+  border-color: var(--primary);
+}
+
+.dark-mode .btn-share {
+  background: #3a1f4e;
+  color: #e9d5ff;
+  border-color: #6b3a8a;
+}
+
+.dark-mode .btn-share:hover {
+  background: #5a1f8e;
+}
